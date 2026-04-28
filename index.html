@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leonardo Aircraft — Operations Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="index.css"/>
+
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<div class="grid-bg"></div>
+
+<!-- HUD corners -->
+<div class="hud hud-tl"></div>
+<div class="hud hud-tr"></div>
+<div class="hud hud-bl"></div>
+<div class="hud hud-br"></div>
+
+<div id="app">
+  <!-- ══ NAV ══ -->
+  <nav>
+    <div class="nav-logo">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <polygon points="19,3 33,27 25,27 25,35 13,35 13,27 5,27" fill="none" stroke="rgba(0,180,255,0.9)" stroke-width="1.2"/>
+        <line x1="19" y1="8" x2="19" y2="32" stroke="rgba(0,180,255,0.35)" stroke-width="0.8"/>
+        <line x1="8" y1="25" x2="30" y2="25" stroke="rgba(0,180,255,0.35)" stroke-width="0.8"/>
+        <circle cx="19" cy="19" r="3" fill="rgba(0,220,255,0.8)"/>
+        <circle cx="19" cy="19" r="6.5" fill="none" stroke="rgba(0,180,255,0.3)" stroke-width="0.8"/>
+      </svg>
+      <div>
+        <div class="logo-name">KENYA</div>
+        <div class="logo-tagline">AIRCRAFT OPERATIONS PORTAL</div>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('home')"><span class="tab-num">00</span>HOME</button>
+      <button class="nav-tab" onclick="showPage('admin')"><span class="tab-num">01</span>ADMIN</button>
+      <button class="nav-tab" onclick="showPage('debrief')"><span class="tab-num">02</span>DEBRIEF</button>
+      <button class="nav-tab" onclick="showPage('maintenance')"><span class="tab-num">03</span>MAINTENANCE</button>
+      <button class="nav-tab" onclick="showPage('management')"><span class="tab-num">04</span>MANAGEMENT</button>
+    </div>
+    <div class="nav-status"><span class="pulse-dot"></span>SYSTEMS ONLINE</div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       PAGE 00 — HOME LANDING
+  ══════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+    <div class="home-eyebrow">INTEGRATED OPERATIONS PLATFORM · SECURE ACCESS</div>
+    <h1 class="home-title">FLIGHT OPS <span>COMMAND</span></h1>
+    <div class="hud-divider"><div class="hud-diamond"></div></div>
+    <p class="home-subtitle">Unified aircraft management — select your module to proceed</p>
+    <div class="modules-grid">
+      <div class="module-card mod-admin" onclick="showPage('admin')">
+        <div class="card-accent"></div>
+        <span class="mod-num">01</span>
+        <div class="mod-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="8" r="4" stroke="#4da8ff" stroke-width="1.2"/>
+            <path d="M3 19c0-4 3.6-7 8-7s8 3 8 7" stroke="#4da8ff" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="mod-title">ADMINISTRATION</div>
+        <div class="mod-desc">User accounts, permissions, access control, and system configuration for all platform operations.</div>
+        <div class="mod-footer">
+          <span class="mod-status s-online">● ONLINE</span>
+          <button class="enter-btn">ENTER →</button>
+        </div>
+      </div>
+      <div class="module-card mod-debrief" onclick="showPage('debrief')">
+        <div class="card-accent"></div>
+        <span class="mod-num">02</span>
+        <div class="mod-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="3" y="4" width="16" height="14" rx="1.5" stroke="#00c878" stroke-width="1.2"/>
+            <line x1="7" y1="9" x2="15" y2="9" stroke="#00c878" stroke-width="1" stroke-linecap="round"/>
+            <line x1="7" y1="12" x2="13" y2="12" stroke="#00c878" stroke-width="1" stroke-linecap="round"/>
+            <line x1="7" y1="15" x2="11" y2="15" stroke="#00c878" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="mod-title">DEBRIEF</div>
+        <div class="mod-desc">Mission review, flight data analysis, incident reporting, and post-sortie crew debrief logs.</div>
+        <div class="mod-footer">
+          <span class="mod-status s-online">● READY</span>
+          <button class="enter-btn">ENTER →</button>
+        </div>
+      </div>
+      <div class="module-card mod-maint" onclick="showPage('maintenance')">
+        <div class="card-accent"></div>
+        <span class="mod-num">03</span>
+        <div class="mod-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <path d="M14.5 4a3.5 3.5 0 0 1 3.5 3.5c0 1-.4 1.9-1.1 2.6l-8.8 8.8a2 2 0 0 1-2.8-2.8l8.8-8.8A3.5 3.5 0 0 1 14.5 4z" stroke="#f59e0b" stroke-width="1.2"/>
+            <circle cx="14.5" cy="7.5" r="1.2" fill="#f59e0b" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="mod-title">MAINTENANCE</div>
+        <div class="mod-desc">Scheduled checks, repairs, component tracking, airworthiness records, and MRO workflows.</div>
+        <div class="mod-footer">
+          <span class="mod-status s-active">● 3 OPEN TASKS</span>
+          <button class="enter-btn">ENTER →</button>
+        </div>
+      </div>
+      <div class="module-card mod-mgmt" onclick="showPage('management')">
+        <div class="card-accent"></div>
+        <span class="mod-num">04</span>
+        <div class="mod-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="12" width="4" height="8" rx="1" stroke="#c084fc" stroke-width="1.2"/>
+            <rect x="9" y="8" width="4" height="12" rx="1" stroke="#c084fc" stroke-width="1.2"/>
+            <rect x="16" y="4" width="4" height="16" rx="1" stroke="#c084fc" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="mod-title">MANAGEMENT</div>
+        <div class="mod-desc">Fleet overview, scheduling, resource allocation, budget tracking, and strategic operations dashboard.</div>
+        <div class="mod-footer">
+          <span class="mod-status s-ready">● READY</span>
+          <button class="enter-btn">ENTER →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 01 — ADMIN
+  ══════════════════════════════════════ -->
+  <div id="page-admin" class="page inner-page">
+    <div class="page-header">
+      <div class="ph-left">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6.5" r="3.5" stroke="#4da8ff" stroke-width="1.1"/><path d="M2 16c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="#4da8ff" stroke-width="1.1" stroke-linecap="round"/></svg>
+        <span class="ph-title" style="color:#7dd3fc">ADMINISTRATION</span>
+        <span class="ph-badge badge-blue">MODULE 01</span>
+      </div>
+      <span class="ph-date">28 APR 2026 · Q2 FY2026</span>
+    </div>
+    <div class="page-body">
+      <div class="kpi-row">
+        <div class="kpi-card kpi-blue"><div class="kpi-label">TOTAL USERS</div><div class="kpi-value kv-blue">147</div><div class="kpi-sub">12 added this month</div></div>
+        <div class="kpi-card kpi-green"><div class="kpi-label">ACTIVE SESSIONS</div><div class="kpi-value kv-green">23</div><div class="kpi-sub">Right now</div></div>
+        <div class="kpi-card kpi-amber"><div class="kpi-label">PENDING APPROVALS</div><div class="kpi-value kv-amber">08</div><div class="kpi-sub">Access requests</div></div>
+        <div class="kpi-card kpi-red"><div class="kpi-label">SECURITY ALERTS</div><div class="kpi-value kv-red">02</div><div class="kpi-sub">Review required</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">USER ACCOUNTS</div>
+          <table class="data-table">
+            <thead><tr><th>NAME</th><th>ROLE</th><th>CLEARANCE</th><th>STATUS</th><th>LAST LOGIN</th></tr></thead>
+            <tbody>
+              <tr><td><div class="user-name" style="font-size:12px">Cdr. James Rowe</div></td><td style="font-size:11px;color:var(--text-muted)">Flight Ops CO</td><td><span class="pill pill-red">TOP SECRET</span></td><td><span class="pill pill-green">ACTIVE</span></td><td style="font-size:11px;color:var(--text-muted)">Today 06:14</td></tr>
+              <tr><td><div class="user-name" style="font-size:12px">Lt. Sarah Okonkwo</div></td><td style="font-size:11px;color:var(--text-muted)">Pilot / IP</td><td><span class="pill pill-amber">SECRET</span></td><td><span class="pill pill-green">ACTIVE</span></td><td style="font-size:11px;color:var(--text-muted)">Today 07:32</td></tr>
+              <tr><td><div class="user-name" style="font-size:12px">Eng. Marco Vitale</div></td><td style="font-size:11px;color:var(--text-muted)">Chief Engineer</td><td><span class="pill pill-amber">SECRET</span></td><td><span class="pill pill-green">ACTIVE</span></td><td style="font-size:11px;color:var(--text-muted)">Today 08:01</td></tr>
+              <tr><td><div class="user-name" style="font-size:12px">Sgt. T. Kamau</div></td><td style="font-size:11px;color:var(--text-muted)">Crew Chief</td><td><span class="pill pill-blue">CONF</span></td><td><span class="pill pill-amber">PENDING</span></td><td style="font-size:11px;color:var(--text-muted)">26 Apr</td></tr>
+              <tr><td><div class="user-name" style="font-size:12px">Dr. Amara Diallo</div></td><td style="font-size:11px;color:var(--text-muted)">Medical Officer</td><td><span class="pill pill-blue">CONF</span></td><td><span class="pill pill-green">ACTIVE</span></td><td style="font-size:11px;color:var(--text-muted)">Yesterday</td></tr>
+              <tr><td><div class="user-name" style="font-size:12px">Civ. P. Ndung'u</div></td><td style="font-size:11px;color:var(--text-muted)">MRO Contractor</td><td><span class="pill pill-gray">BASIC</span></td><td><span class="pill pill-red">SUSPENDED</span></td><td style="font-size:11px;color:var(--text-muted)">22 Apr</td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <button class="btn btn-primary">+ ADD USER</button>
+            <button class="btn btn-danger">REVOKE ACCESS</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <div class="panel-title">ADD / EDIT USER</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">FIRST NAME</label><input class="form-input" type="text" placeholder="James"/></div>
+              <div class="form-group"><label class="form-label">LAST NAME</label><input class="form-input" type="text" placeholder="Rowe"/></div>
+            </div>
+            <div class="form-group"><label class="form-label">EMAIL</label><input class="form-input" type="email" placeholder="j.rowe@leonardo.ac"/></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">ROLE</label>
+                <select class="form-select"><option>Flight Ops CO</option><option>Pilot / IP</option><option>Chief Engineer</option><option>Crew Chief</option><option>Medical Officer</option><option>MRO Contractor</option></select>
+              </div>
+              <div class="form-group"><label class="form-label">CLEARANCE</label>
+                <select class="form-select"><option>BASIC</option><option>CONFIDENTIAL</option><option>SECRET</option><option>TOP SECRET</option></select>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-success">SAVE USER</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">SECURITY ALERTS</div>
+            <div class="alert-item alert-danger"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><path d="M8 2L14 13H2L8 2Z" stroke="#ef4444" stroke-width="1.2"/><line x1="8" y1="7" x2="8" y2="10" stroke="#ef4444" stroke-width="1.2"/><circle cx="8" cy="12" r="0.6" fill="#ef4444"/></svg><div><div class="alert-msg">Failed login · 5 attempts · P. Ndung'u</div><div class="alert-time">High · 27 Apr 2026 23:47</div></div></div>
+            <div class="alert-item alert-warn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><path d="M8 2L14 13H2L8 2Z" stroke="#f59e0b" stroke-width="1.2"/><line x1="8" y1="7" x2="8" y2="10" stroke="#f59e0b" stroke-width="1.2"/><circle cx="8" cy="12" r="0.6" fill="#f59e0b"/></svg><div><div class="alert-msg">Password expiry · 6 accounts · &lt;7 days</div><div class="alert-time">Medium · Action required</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">ROLE PERMISSIONS MATRIX</div>
+        <table class="data-table">
+          <thead><tr><th>ROLE</th><th>ADMIN</th><th>DEBRIEF</th><th>MAINTENANCE</th><th>MANAGEMENT</th><th>REPORTS</th><th>EXPORT</th></tr></thead>
+          <tbody>
+            <tr><td style="font-size:12px;color:var(--text-primary)">Flight Ops CO</td><td><span class="pill pill-green">FULL</span></td><td><span class="pill pill-green">FULL</span></td><td><span class="pill pill-green">FULL</span></td><td><span class="pill pill-green">FULL</span></td><td><span class="pill pill-green">YES</span></td><td><span class="pill pill-green">YES</span></td></tr>
+            <tr><td style="font-size:12px;color:var(--text-primary)">Pilot / IP</td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-green">FULL</span></td><td><span class="pill pill-blue">READ</span></td><td><span class="pill pill-blue">READ</span></td><td><span class="pill pill-blue">OWN</span></td><td><span class="pill pill-gray">NO</span></td></tr>
+            <tr><td style="font-size:12px;color:var(--text-primary)">Chief Engineer</td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-blue">READ</span></td><td><span class="pill pill-green">FULL</span></td><td><span class="pill pill-blue">READ</span></td><td><span class="pill pill-green">YES</span></td><td><span class="pill pill-amber">LIMITED</span></td></tr>
+            <tr><td style="font-size:12px;color:var(--text-primary)">MRO Contractor</td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-amber">LIMITED</span></td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-gray">NO</span></td><td><span class="pill pill-gray">NO</span></td></tr>
+            <tr><td style="font-size:12px;color:var(--text-primary)">Comp Tech</td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-amber">LIMITED</span></td><td><span class="pill pill-gray">NONE</span></td><td><span class="pill pill-gray">NO</span></td><td><span class="pill pill-gray">NO</span></td></tr>
+
+        </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 02 — DEBRIEF
+  ══════════════════════════════════════ -->
+  <div id="page-debrief" class="page inner-page">
+    <div class="page-header">
+      <div class="ph-left">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="1.5" stroke="#00c878" stroke-width="1.1"/><line x1="6" y1="8" x2="12" y2="8" stroke="#00c878" stroke-width="1" stroke-linecap="round"/><line x1="6" y1="11" x2="10" y2="11" stroke="#00c878" stroke-width="1" stroke-linecap="round"/></svg>
+        <span class="ph-title" style="color:#5eead4">DEBRIEF</span>
+        <span class="ph-badge badge-green">MODULE 02</span>
+      </div>
+      <span class="ph-date">28 APR 2026</span>
+    </div>
+    <div class="page-body">
+      <div class="kpi-row">
+        <div class="kpi-card kpi-teal"><div class="kpi-label">SORTIES THIS MONTH</div><div class="kpi-value kv-teal">84</div><div class="kpi-sub">+6 vs last month</div></div>
+        <div class="kpi-card kpi-blue"><div class="kpi-label">DEBRIEFS COMPLETE</div><div class="kpi-value kv-blue">79</div><div class="kpi-sub">94% compliance</div></div>
+        <div class="kpi-card kpi-amber"><div class="kpi-label">OPEN INCIDENTS</div><div class="kpi-value kv-amber">03</div><div class="kpi-sub">1 high priority</div></div>
+        <div class="kpi-card kpi-green"><div class="kpi-label">AVG SORTIE LENGTH</div><div class="kpi-value kv-green">2.4<span style="font-size:14px">h</span></div><div class="kpi-sub">vs 2.1h plan</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">RECENT DEBRIEF LOGS</div>
+          <div class="debrief-card">
+            <div class="debrief-header">
+              <div><div class="debrief-mission">MSN-2026-0427-A</div><div class="debrief-title">SAR Patrol — Sector 7 North</div></div>
+              <span class="pill pill-green">COMPLETE</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.55">Routine SAR patrol completed without incident. All objectives achieved. Minor avionics anomaly noted on radar altimeter — logged for maintenance review.</div>
+            <div class="debrief-grid">
+              <div><div class="dg-label">AIRCRAFT</div><div class="dg-val">LNR-101 / AW139</div></div>
+              <div><div class="dg-label">CREW</div><div class="dg-val">Lt. Okonkwo + 3</div></div>
+              <div><div class="dg-label">DURATION</div><div class="dg-val">3h 20m</div></div>
+            </div>
+          </div>
+          <div class="debrief-card">
+            <div class="debrief-header">
+              <div><div class="debrief-mission">MSN-2026-0426-C</div><div class="debrief-title">Night IFR Currency — Training Block</div></div>
+              <span class="pill pill-green">COMPLETE</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.55">Dual crew night IFR training sortie. 4 approaches completed. Student demonstrated satisfactory standard. Recommended for line check. No defects noted.</div>
+            <div class="debrief-grid">
+              <div><div class="dg-label">AIRCRAFT</div><div class="dg-val">LNR-103 / AW169</div></div>
+              <div><div class="dg-label">CREW</div><div class="dg-val">IP Rowe / Cadet Mills</div></div>
+              <div><div class="dg-label">DURATION</div><div class="dg-val">2h 05m</div></div>
+            </div>
+          </div>
+          <div class="debrief-card">
+            <div class="debrief-header">
+              <div><div class="debrief-mission">MSN-2026-0425-B</div><div class="debrief-title">VIP Airlift — Capital Region</div></div>
+              <span class="pill pill-amber">INCIDENT</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.55">VIP transport sortie. Engine 2 vibration warning at cruise — precautionary check carried out en-route. Fault cleared, sortie completed. Engine inspection initiated post-landing.</div>
+            <div class="debrief-grid">
+              <div><div class="dg-label">AIRCRAFT</div><div class="dg-val">LNR-105 / AW189</div></div>
+              <div><div class="dg-label">CREW</div><div class="dg-val">Cdr. Rowe + 2</div></div>
+              <div><div class="dg-label">DURATION</div><div class="dg-val">1h 48m</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <div class="panel-title">LOG NEW DEBRIEF</div>
+            <div class="form-group"><label class="form-label">MISSION ID</label><input class="form-input" type="text" placeholder="MSN-2026-0428-A"/></div>
+            <div class="form-group"><label class="form-label">AIRCRAFT</label>
+              <select class="form-select"><option>LNR-101 / AW139</option><option>LNR-102 / AW101</option><option>LNR-103 / AW169</option><option>LNR-105 / AW189</option><option>LNR-106 / C-27J</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">MISSION TYPE</label>
+              <select class="form-select"><option>SAR Patrol</option><option>Training Sortie</option><option>VIP Transport</option><option>Casevac</option><option>Logistics</option><option>Combat Air Patrol</option></select>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">BLOCK OFF</label><input class="form-input" type="time" value="06:30"/></div>
+              <div class="form-group"><label class="form-label">BLOCK ON</label><input class="form-input" type="time" value="09:50"/></div>
+            </div>
+            <div class="form-group"><label class="form-label">OUTCOME</label>
+              <select class="form-select"><option>Complete — No Issues</option><option>Complete — Minor Defect</option><option>Complete — Incident Logged</option><option>Aborted — Airborne</option><option>Aborted — Ground</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">CREW NOTES</label><textarea class="form-input" rows="3" placeholder="Enter debrief narrative..."></textarea></div>
+            <div class="btn-row"><button class="btn btn-success">SUBMIT DEBRIEF</button></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">INCIDENT TRACKER</div>
+            <div class="alert-item alert-warn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><path d="M8 2L14 13H2L8 2Z" stroke="#f59e0b" stroke-width="1.2"/><line x1="8" y1="7" x2="8" y2="10" stroke="#f59e0b" stroke-width="1.2"/><circle cx="8" cy="12" r="0.6" fill="#f59e0b"/></svg><div><div class="alert-msg">LNR-105 · Eng 2 vibration warning</div><div class="alert-time">High · 25 Apr · Under investigation</div></div></div>
+            <div class="alert-item alert-info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><circle cx="8" cy="8" r="6" stroke="#60a5fa" stroke-width="1.2"/><line x1="8" y1="7" x2="8" y2="11" stroke="#60a5fa" stroke-width="1.2"/><circle cx="8" cy="5.5" r="0.6" fill="#60a5fa"/></svg><div><div class="alert-msg">LNR-101 · Radar altimeter anomaly</div><div class="alert-time">Low · 27 Apr · Maint notified</div></div></div>
+            <div class="alert-item alert-ok"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><circle cx="8" cy="8" r="6" stroke="#4ade80" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round"/></svg><div><div class="alert-msg">LNR-106 · Bird strike — no damage</div><div class="alert-time">Closed · 20 Apr</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 03 — MAINTENANCE
+  ══════════════════════════════════════ -->
+  <div id="page-maintenance" class="page inner-page">
+    <div class="page-header">
+      <div class="ph-left">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M12 3a3 3 0 0 1 3 3 3 3 0 0 1-.9 2.2L6.9 14.4a1.7 1.7 0 0 1-2.4-2.4L10.8 4.8A3 3 0 0 1 12 3z" stroke="#f59e0b" stroke-width="1.1"/><circle cx="12" cy="6" r="1" fill="#f59e0b" opacity="0.6"/></svg>
+        <span class="ph-title" style="color:#fcd34d">MAINTENANCE</span>
+        <span class="ph-badge badge-amber">MODULE 03</span>
+      </div>
+      <span class="ph-date">28 APR 2026</span>
+    </div>
+    <div class="page-body">
+      <div class="kpi-row">
+        <div class="kpi-card kpi-amber"><div class="kpi-label">OPEN WORK ORDERS</div><div class="kpi-value kv-amber">11</div><div class="kpi-sub">3 high priority</div></div>
+        <div class="kpi-card kpi-red"><div class="kpi-label">AOG AIRCRAFT</div><div class="kpi-value kv-red">01</div><div class="kpi-sub">LNR-104 grounded</div></div>
+        <div class="kpi-card kpi-teal"><div class="kpi-label">DUE 7 DAYS</div><div class="kpi-value kv-teal">04</div><div class="kpi-sub">Scheduled checks</div></div>
+        <div class="kpi-card kpi-green"><div class="kpi-label">COMPLETED MTD</div><div class="kpi-value kv-green">28</div><div class="kpi-sub">Work orders closed</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">OPEN WORK ORDERS</div>
+          <div class="task-card">
+            <div class="task-header">
+              <div><div class="task-id">WO-2026-0412</div><div class="task-title">Engine 2 Vibration Inspection — LNR-105</div></div>
+              <span class="pill pill-red">HIGH</span>
+            </div>
+            <div class="task-body">Full borescope inspection of AW189 Eng 2 following in-flight vibration warning 25 Apr. Fan blade inspection, bearing check, and full run-up required before RTS.</div>
+            <div class="task-meta">
+              <span>Assigned: Eng. Vitale</span>
+              <span>Due: 29 Apr</span>
+              <span><span class="pill pill-amber">IN PROGRESS</span></span>
+            </div>
+          </div>
+          <div class="task-card">
+            <div class="task-header">
+              <div><div class="task-id">WO-2026-0408</div><div class="task-title">C-Check — LNR-102 AW101</div></div>
+              <span class="pill pill-amber">MEDIUM</span>
+            </div>
+            <div class="task-body">Full C-check inspection cycle. Airframe structural, full avionics calibration, all life-limited parts review. Aircraft transferred to MRO bay 28 Apr.</div>
+            <div class="task-meta">
+              <span>Assigned: MRO Team</span>
+              <span>Est. 14 days</span>
+              <span><span class="pill pill-blue">OPEN</span></span>
+            </div>
+          </div>
+          <div class="task-card">
+            <div class="task-header">
+              <div><div class="task-id">WO-2026-0401</div><div class="task-title">AOG — Missing Part AW-7724 — LNR-104</div></div>
+              <span class="pill pill-red">AOG</span>
+            </div>
+            <div class="task-body">M-346 grounded — hydraulic actuator part AW-7724 on back-order. Supply chain escalation raised. ETA from Leonardo SpA: 30 Apr 2026.</div>
+            <div class="task-meta">
+              <span>Assigned: Sgt. Kamau</span>
+              <span>AOG Day 2</span>
+              <span><span class="pill pill-red">BLOCKED</span></span>
+            </div>
+          </div>
+          <div class="task-card">
+            <div class="task-header">
+              <div><div class="task-id">WO-2026-0395</div><div class="task-title">Radar Altimeter Check — LNR-101</div></div>
+              <span class="pill pill-blue">LOW</span>
+            </div>
+            <div class="task-body">Anomaly logged during debrief 27 Apr. Bench test and calibration check of RA system. Quick-turn expected — 4 hr estimate.</div>
+            <div class="task-meta">
+              <span>Assigned: Avionics Tech</span>
+              <span>Due: 29 Apr</span>
+              <span><span class="pill pill-blue">OPEN</span></span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <div class="panel-title">RAISE WORK ORDER</div>
+            <div class="form-group"><label class="form-label">AIRCRAFT</label>
+              <select class="form-select"><option>LNR-101 / AW139</option><option>LNR-102 / AW101</option><option>LNR-103 / AW169</option><option>LNR-104 / M-346</option><option>LNR-105 / AW189</option><option>LNR-106 / C-27J</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">WORK TYPE</label>
+              <select class="form-select"><option>Scheduled — A Check</option><option>Scheduled — B Check</option><option>Scheduled — C Check</option><option>Unscheduled — Defect</option><option>AOG — Part Required</option><option>Avionics</option><option>Engine</option><option>Airframe</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">PRIORITY</label>
+              <select class="form-select"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>AOG</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">DESCRIPTION</label><textarea class="form-input" rows="3" placeholder="Describe the defect or scheduled task..."></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">ASSIGNED TO</label><input class="form-input" type="text" placeholder="Engineer name"/></div>
+              <div class="form-group"><label class="form-label">DUE DATE</label><input class="form-input" type="date"/></div>
+            </div>
+            <div class="btn-row"><button class="btn btn-primary">CREATE WORK ORDER</button></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">UPCOMING SCHEDULED CHECKS</div>
+            <table class="data-table">
+              <thead><tr><th>AIRCRAFT</th><th>CHECK</th><th>DUE</th><th>HRS REM</th></tr></thead>
+              <tbody>
+                <tr><td class="td-id">LNR-106</td><td style="font-size:11px">6000h Insp</td><td style="font-size:11px;color:var(--text-muted)">~Jun 26</td><td><span class="pill pill-green">400h</span></td></tr>
+                <tr><td class="td-id">LNR-103</td><td style="font-size:11px">1000h Check</td><td style="font-size:11px;color:var(--text-muted)">12 May 26</td><td><span class="pill pill-amber">20h</span></td></tr>
+                <tr><td class="td-id">LNR-101</td><td style="font-size:11px">2000h Check</td><td style="font-size:11px;color:var(--text-muted)">18 May 26</td><td><span class="pill pill-blue">158h</span></td></tr>
+                <tr><td class="td-id">LNR-105</td><td style="font-size:11px">Annual Cert</td><td style="font-size:11px;color:var(--text-muted)">1 Jun 26</td><td><span class="pill pill-green">—</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE 04 — MANAGEMENT
+  ══════════════════════════════════════ -->
+  <div id="page-management" class="page inner-page">
+    <div class="page-header">
+      <div class="ph-left">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="10" width="3" height="6" rx="1" stroke="#c084fc" stroke-width="1.1"/><rect x="7.5" y="7" width="3" height="9" rx="1" stroke="#c084fc" stroke-width="1.1"/><rect x="13" y="3" width="3" height="13" rx="1" stroke="#c084fc" stroke-width="1.1"/></svg>
+        <span class="ph-title" style="color:#d8b4fe">MANAGEMENT</span>
+        <span class="ph-badge badge-purple">MODULE 04</span>
+      </div>
+      <span class="ph-date">28 APR 2026 · Q2 FY2026</span>
+    </div>
+    <div class="page-body">
+      <div class="kpi-row">
+        <div class="kpi-card kpi-purple"><div class="kpi-label">FLEET SIZE</div><div class="kpi-value kv-purple">24</div><div class="kpi-sub">Aircraft registered</div></div>
+        <div class="kpi-card kpi-teal"><div class="kpi-label">AVAILABILITY</div><div class="kpi-value kv-teal">79%</div><div class="kpi-sub">19 of 24 airworthy</div></div>
+        <div class="kpi-card kpi-amber"><div class="kpi-label">BUDGET USED</div><div class="kpi-value kv-amber">62%</div><div class="kpi-sub">$18.6M of $30M Q2</div></div>
+        <div class="kpi-card kpi-red"><div class="kpi-label">OPEN ALERTS</div><div class="kpi-value kv-red">07</div><div class="kpi-sub">3 high priority</div></div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">FLEET STATUS</div>
+          <table class="data-table">
+            <thead><tr><th>AIRCRAFT</th><th>TYPE</th><th>STATUS</th><th>FLIGHT HRS</th><th>UTILISATION</th></tr></thead>
+            <tbody>
+              <tr><td class="td-id">LNR-101</td><td style="font-size:11px;color:var(--text-muted)">AW139</td><td><span class="pill pill-green">ACTIVE</span></td><td>1,842</td><td><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:82%;background:#a855f7"></div></div></td></tr>
+              <tr><td class="td-id">LNR-102</td><td style="font-size:11px;color:var(--text-muted)">AW101</td><td><span class="pill pill-amber">MAINT</span></td><td>3,210</td><td><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:55%;background:#f59e0b"></div></div></td></tr>
+              <tr><td class="td-id">LNR-103</td><td style="font-size:11px;color:var(--text-muted)">AW169</td><td><span class="pill pill-green">ACTIVE</span></td><td>980</td><td><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:74%;background:#a855f7"></div></div></td></tr>
+              <tr><td class="td-id">LNR-104</td><td style="font-size:11px;color:var(--text-muted)">M-346</td><td><span class="pill pill-red">GROUNDED</span></td><td>4,450</td><td><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:20%;background:#ef4444"></div></div></td></tr>
+              <tr><td class="td-id">LNR-105</td><td style="font-size:11px;color:var(--text-muted)">AW189</td><td><span class="pill pill-blue">STANDBY</span></td><td>2,100</td><td><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:60%;background:#60a5fa"></div></div></td></tr>
+              <tr><td class="td-id">LNR-106</td><td style="font-size:11px;color:var(--text-muted)">C-27J</td><td><span class="pill pill-green">ACTIVE</span></td><td>5,600</td><td><div class="bar-bg" style="width:80px"><div class="bar-fill" style="width:91%;background:#a855f7"></div></div></td></tr>
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <button class="btn btn-primary">FULL FLEET VIEW</button>
+            <button class="btn btn-success">EXPORT REPORT</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="panel">
+            <div class="panel-title">BUDGET ALLOCATION · Q2</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text-secondary)">Fuel &amp; Operations</span><span style="font-family:'Orbitron',monospace;font-size:10px;color:#d8b4fe">38%</span></div><div class="bar-bg"><div class="bar-fill" style="width:38%;background:#a855f7"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text-secondary)">Maintenance &amp; MRO</span><span style="font-family:'Orbitron',monospace;font-size:10px;color:#5eead4">27%</span></div><div class="bar-bg"><div class="bar-fill" style="width:27%;background:#00c8a0"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text-secondary)">Personnel &amp; Training</span><span style="font-family:'Orbitron',monospace;font-size:10px;color:#7dd3fc">22%</span></div><div class="bar-bg"><div class="bar-fill" style="width:22%;background:#0078ff"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text-secondary)">Parts &amp; Inventory</span><span style="font-family:'Orbitron',monospace;font-size:10px;color:#fcd34d">9%</span></div><div class="bar-bg"><div class="bar-fill" style="width:9%;background:#f59e0b"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--text-secondary)">Admin &amp; Logistics</span><span style="font-family:'Orbitron',monospace;font-size:10px;color:#fca5a5">4%</span></div><div class="bar-bg"><div class="bar-fill" style="width:4%;background:#ef4444"></div></div></div>
+            </div>
+            <div style="border-top:0.5px solid rgba(255,255,255,0.06);margin-top:14px;padding-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px"><span style="color:var(--text-secondary)">Remaining Q2 budget</span><span style="font-family:'Orbitron',monospace;font-size:12px;color:#d8b4fe">$11.4M</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:var(--text-secondary)">Forecast overrun risk</span><span style="font-family:'Orbitron',monospace;font-size:12px;color:#fcd34d">MEDIUM</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">ALERTS</div>
+            <div class="alert-item alert-warn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><path d="M8 2L14 13H2L8 2Z" stroke="#f59e0b" stroke-width="1.2"/><line x1="8" y1="7" x2="8" y2="10" stroke="#f59e0b" stroke-width="1.2"/><circle cx="8" cy="12" r="0.6" fill="#f59e0b"/></svg><div><div class="alert-msg">LNR-104 AOG — part #AW-7724 pending</div><div class="alert-time">High · 2 days</div></div></div>
+            <div class="alert-item alert-info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><circle cx="8" cy="8" r="6" stroke="#60a5fa" stroke-width="1.2"/><line x1="8" y1="7" x2="8" y2="11" stroke="#60a5fa" stroke-width="1.2"/><circle cx="8" cy="5.5" r="0.6" fill="#60a5fa"/></svg><div><div class="alert-msg">LNR-106 approaching 6,000 hr inspection</div><div class="alert-time">Plan window · 400 hrs</div></div></div>
+            <div class="alert-item alert-ok"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><circle cx="8" cy="8" r="6" stroke="#4ade80" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round"/></svg><div><div class="alert-msg">Q1 audit complete — no findings</div><div class="alert-time">Closed · 25 Apr 2026</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">UPCOMING OPERATIONS SCHEDULE</div>
+          <div class="sched-item"><span class="sched-time">06:30</span><div><div class="sched-op">SAR patrol · LNR-101</div><div class="sched-detail">AW139 · Crew of 4 · 3.5 hr block</div></div></div>
+          <div class="sched-item"><span class="sched-time">09:00</span><div><div class="sched-op">C-check handover · LNR-102</div><div class="sched-detail">AW101 to MRO bay · Est. 14 days</div></div></div>
+          <div class="sched-item"><span class="sched-time">11:45</span><div><div class="sched-op">VIP transport · LNR-105</div><div class="sched-detail">AW189 · Standby activated · 2 hr</div></div></div>
+          <div class="sched-item"><span class="sched-time">14:00</span><div><div class="sched-op">Training sortie · LNR-103</div><div class="sched-detail">AW169 · Dual crew · IFR proficiency</div></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">RESOURCE OVERVIEW</div>
+          <table class="data-table">
+            <thead><tr><th>RESOURCE</th><th>AVAILABLE</th><th>DEPLOYED</th><th>STATUS</th></tr></thead>
+            <tbody>
+              <tr><td style="font-size:12px;color:var(--text-primary)">Pilots</td><td>18</td><td>6</td><td><span class="pill pill-green">OK</span></td></tr>
+              <tr><td style="font-size:12px;color:var(--text-primary)">Crew chiefs</td><td>12</td><td>8</td><td><span class="pill pill-green">OK</span></td></tr>
+              <tr><td style="font-size:12px;color:var(--text-primary)">Engineers</td><td>9</td><td>9</td><td><span class="pill pill-amber">AT CAP</span></td></tr>
+              <tr><td style="font-size:12px;color:var(--text-primary)">MRO bays</td><td>4</td><td>2</td><td><span class="pill pill-green">OK</span></td></tr>
+              <tr><td style="font-size:12px;color:var(--text-primary)">Spare engines</td><td>3</td><td>1</td><td><span class="pill pill-green">OK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-id">LNR-OPS-SYS · V4.2.1 · BUILD 20260428 · ALL RIGHTS RESERVED</span>
+    <div class="footer-secure">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="5" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+      SECURE CHANNEL · TLS 1.3
+    </div>
+  </footer>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
